@@ -1,0 +1,10 @@
+{
+  "absender_name": "Vorname Nachname",
+  "absender_firma": "Beispiel Webdesign",
+  "absender_mail": "absender@example.com",
+  "absender_telefon": "+41 00 000 00 00",
+  "signatur": "Freundliche Grüsse\n\nVorname Nachname\nBeispiel Webdesign\nabsender@example.com · +41 00 000 00 00",
+  "crm_pfad": "~/akquise/crm.db",
+  "mail_api_url": "",
+  "region_wort_regel": ["Beispielregion"]
+}
