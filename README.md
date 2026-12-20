@@ -37,14 +37,14 @@ cp -R skills/* ~/.claude/skills/
 cp ~/.claude/skills/tageslauf/config.example.json ~/.claude/skills/tageslauf/config.json
 ```
 
-Dann `config.json` ausfüllen: Absender, Signatur, `crm_pfad`, optional `mail_api_url`, `region_wort_regel` (Regionen, in denen «hier bei uns» stimmt). Die drei Regeln aus [regeln/REGELN.md](regeln/REGELN.md) in die eigene `CLAUDE.md` kopieren. Den Skill `mein-ton` ausfüllen.
+Dann `config.json` ausfüllen: Absender, Signatur, `crm_pfad`, optional `mail_api_url`, `region_wort_regel` (Regionen, in denen «hier bei uns» stimmt). Die drei Regeln aus [regeln/REGELN.md](regeln/REGELN.md) in die eigene `CLAUDE.md` kopieren. Den Skill `mein-ton` starten: Er nutzt dein vorhandenes Stilprofil oder baut dir in einem kurzen Gespräch eins.
 
 Zugangsdaten für den Versand setzt du als Umgebungsvariablen (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, bei einer API `MAIL_API_TOKEN`). Sie stehen nie im Code, nie in der config und nie im Chat.
 
 ## Erster Lauf in 7 Schritten
 
 1. CRM anlegen und 3 bis 5 Betriebe erfassen: `python3 skills/crm-minimal/crm.py --db ~/akquise/crm.db add "Beispiel Garage AG" --ort Beispielstadt --mail info@example.com`
-2. `mein-ton` ausfüllen.
+2. `mein-ton` starten (nutzt ein vorhandenes Stilprofil oder baut ein neues).
 3. Kandidaten ansehen: `python3 skills/tageslauf/auswahl.py --ordner <Arbeitsordner>`
 4. Claude sagen: «Tageslauf, 3 Vorschauen bauen». Er folgt `skills/tageslauf/SKILL.md`.
 5. Ergebnisse prüfen und erst bei Gefallen **Ja** sagen zum Hochladen.
@@ -64,7 +64,7 @@ Volltext: [regeln/REGELN.md](regeln/REGELN.md).
 - `skills/tageslauf/` Auswahl, Bau-Auftrag, Versand (Trockenlauf als Standard)
 - `skills/crm-minimal/` SQLite-CRM mit Tabellen `firmen` und `kontakte`
 - `skills/homepage-bauen/` Ablauf zum Bauen und Prüfen einer Homepage
-- `skills/mein-ton/` leere Ton-Vorlage
+- `skills/mein-ton/` Schreibstil: nutzt dein Profil oder baut ein Tone-of-Voice-Profil
 - `skills/absage-antwort/` Antworten auf Absagen und Abmeldungen, mit Sperre
 - `regeln/`, `docs/`
 
