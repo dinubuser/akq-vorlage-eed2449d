@@ -1,4 +1,4 @@
-# Akquise-Ablauf «Vom Fund zur neuen Homepage» (Vorlage, Version 1.0.0)
+# Akquise-Ablauf «Vom Fund zur neuen Homepage» (Vorlage, Version 1.2.0)
 
 Ein Paket aus Claude-Code-Skills und kleinen Skripten. Die KI findet und prüft Betriebe mit veralteter Webseite, baut für jeden eine Vorschau und schreibt eine persönliche Mail. Der Mensch entscheidet über jeden wichtigen Schritt.
 
@@ -28,7 +28,17 @@ Details je Schritt: [docs/ABLAUF.md](docs/ABLAUF.md).
 - Ein Mailkonto mit SMTP-Zugang oder eine eigene Mail-API
 - Optional: Node.js für Lighthouse und Screenshots
 
-## Installation
+## Schnellstart: Claude führt dich durch alles
+
+1. Dieses Paket herunterladen (ZIP entpacken oder `git clone`).
+2. Den Ordner in Claude Code öffnen: `cd akquise-ablauf-vorlage && claude`
+3. Schreib: **«Einrichtung starten»**
+
+Der Skill `einrichten` begleitet dich dann in etwa 30 Minuten durch alles: Voraussetzungen prüfen, Skills installieren, Absender und Signatur im Interview festlegen, die drei Regeln übernehmen, dein Stilprofil (Tone of Voice) in einem Gespräch aufbauen, das CRM anlegen, den Versandweg klären und einen Testlauf ohne Versand machen. Er fragt vor jeder Änderung, überschreibt nichts und liest nie ein Passwort. Heute geht keine Mail raus.
+
+Du kannst auch alles von Hand machen, so wie unten beschrieben.
+
+## Installation von Hand
 
 ```
 git clone <dieses-repo> akquise-ablauf-vorlage
@@ -61,6 +71,7 @@ Volltext: [regeln/REGELN.md](regeln/REGELN.md).
 
 ## Inhalt
 
+- `skills/einrichten/` Geführte Einrichtung mit Interview (Start: «Einrichtung starten»)
 - `skills/tageslauf/` Auswahl, Bau-Auftrag, Versand (Trockenlauf als Standard)
 - `skills/crm-minimal/` SQLite-CRM mit Tabellen `firmen` und `kontakte`
 - `skills/homepage-bauen/` Ablauf zum Bauen und Prüfen einer Homepage
