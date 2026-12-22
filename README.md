@@ -1,4 +1,4 @@
-# Akquise-Ablauf «Vom Fund zur neuen Homepage» (Vorlage, Version 1.2.0)
+# Akquise-Ablauf «Vom Fund zur neuen Homepage» (Vorlage, Version 1.2.2)
 
 Ein Paket aus Claude-Code-Skills und kleinen Skripten. Die KI findet und prüft Betriebe mit veralteter Webseite, baut für jeden eine Vorschau und schreibt eine persönliche Mail. Der Mensch entscheidet über jeden wichtigen Schritt.
 
@@ -43,9 +43,11 @@ Du kannst auch alles von Hand machen, so wie unten beschrieben.
 ```
 git clone <dieses-repo> akquise-ablauf-vorlage
 cd akquise-ablauf-vorlage
-cp -R skills/* ~/.claude/skills/
+cp -Rn skills/* ~/.claude/skills/
 cp ~/.claude/skills/tageslauf/config.example.json ~/.claude/skills/tageslauf/config.json
 ```
+
+Hast du schon eigene Skills mit ähnlicher Aufgabe (Webseiten, Mails, CRM, Schreibstil), kopiere nichts blind: `cp -n` überschreibt nichts, aber du bekommst dann zwei ähnliche Skills. Besser ist der Weg über «Einrichtung starten»: Claude vergleicht dein Bestehendes mit dem Paket und baut deine vorhandenen Skills aus, statt neue daneben zu legen.
 
 Dann `config.json` ausfüllen: Absender, Signatur, `crm_pfad`, optional `mail_api_url`, `region_wort_regel` (Regionen, in denen «hier bei uns» stimmt). Die drei Regeln aus [regeln/REGELN.md](regeln/REGELN.md) in die eigene `CLAUDE.md` kopieren. Den Skill `mein-ton` starten: Er nutzt dein vorhandenes Stilprofil oder baut dir in einem kurzen Gespräch eins.
 
