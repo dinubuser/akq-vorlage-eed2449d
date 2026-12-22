@@ -30,13 +30,13 @@ Zeig die Liste der Skills in `skills/` (tageslauf, crm-minimal, homepage-bauen, 
 ### 4. Absender und Signatur (Interview)
 Frag einzeln: Vorname und Nachname. Firma oder Auftritt. Mailadresse, von der gesendet wird. Telefonnummer (oder «keine»). Dann bau die Signatur aus diesen Angaben und zeig sie zur Freigabe.
 Region: «In welchen Regionen darfst du ehrlich sagen "hier bei uns" oder "in Ihrer Nähe"?» Das wird `region_wort_regel`. Lieber zu eng als zu weit: wo die Person nicht wirklich zuhause ist, schreibt die Mail «aus der Schweiz» oder gar keine Ortsangabe.
-Kopiere `~/.claude/skills/tageslauf/config.example.json` nach `config.json`, trag die Antworten ein, `crm_pfad` auf den Arbeitsordner (`~/akquise/crm.db`), `mail_api_url` leer lassen. Zeig die fertige Datei (ohne Zugangsdaten, die stehen dort nie) und frag, ob sie stimmt.
+Kopiere `~/.claude/skills/tageslauf/config.example.json` nach `~/.claude/skills/tageslauf/config.json` (genau dort sucht `versand.py` sie, ohne diese Datei brechen die Skripte mit einer klaren Meldung ab), trag die Antworten ein, `crm_pfad` auf den Arbeitsordner (`~/akquise/crm.db`), `mail_api_url` leer lassen. Zeig die fertige Datei (ohne Zugangsdaten, die stehen dort nie) und frag, ob sie stimmt.
 
 ### 5. Die drei Regeln
 Zeig die drei Regeln aus `regeln/REGELN.md` in je einem Satz. Frag, ob du sie ans Ende der `CLAUDE.md` des Nutzers anhängen sollst (`~/.claude/CLAUDE.md`). Nur anhängen, nie ersetzen, vorher zeigen, was angehängt wird. Dann tun und das Ergebnis kurz bestätigen. Sag dazu, warum: Die Regeln gelten dann in jeder Sitzung, nicht nur in dieser.
 
 ### 6. Tone of Voice (das Interview)
-Das ist der wichtigste Schritt. Starte den Skill `mein-ton` und führe ihn vollständig durch, ohne ihn zu kürzen: Profil suchen, sonst Material sammeln (5 bis 20 echte eigene Texte), die acht Fragen, Analyse, Profil schreiben, Gegenprobe mit mindestens einer Korrekturrunde. Erst wenn die Person sagt «so bin ich», ist der Schritt fertig. Sag am Anfang ehrlich, dass es sich lohnt, hier 10 Minuten zu investieren: Die Mails in der ersten Runde sind die Visitenkarte.
+Das ist der wichtigste Schritt. Starte den Skill `mein-ton` und führe ihn vollständig durch, ohne ihn zu kürzen: Profil suchen, sonst Material sammeln (5 bis 20 echte eigene Texte), die acht Fragen, Analyse, Profil schreiben, Gegenprobe mit mindestens einer Korrekturrunde. Erst wenn die Person sagt «so bin ich», ist der Schritt fertig. Sag ehrlich, wo der Ton wirkt: Das Profil prägt alle Texte, die du für die Person schreibst, also die Felder `beob` und `nutzen` der Erstmail, Nachfass-Mails und Antworten. Der feste Rahmen der Erstmail (Betreff, Anrede, Abmeldesatz) steckt in `versand.py` und steht im «Sie». Duzt die Person ihre Kundschaft, zeig ihr die Vorlage `VORLAGE` in `versand.py`, schlag eine Du-Fassung vor und ändere sie nur nach ihrem Ja. Sag am Anfang ehrlich, dass es sich lohnt, hier 10 Minuten zu investieren: Die Mails in der ersten Runde sind die Visitenkarte.
 
 ### 7. CRM anlegen
 Lege mit `python3 ~/.claude/skills/crm-minimal/crm.py --db <Arbeitsordner>/crm.db add ...` den ersten Betrieb an. Frag: «Hast du schon einen echten Betrieb im Kopf, der eine veraltete Webseite hat? Sonst legen wir drei Beispielbetriebe an, damit du den Ablauf siehst.» Echte Betriebe nur mit Mailadresse, die auf deren Webseite oder im Impressum steht. Zeig `crm.py list`.
@@ -47,7 +47,7 @@ Frag, wie die Person Mails sendet: eigenes Mailkonto mit SMTP, eine Mail-API, od
 ### 9. Testlauf ohne Versand
 Wähle einen Betrieb im CRM. Lass die Person sehen, wie der Ablauf aussieht, ohne dass etwas rausgeht:
 1. Kandidaten ansehen: `python3 ~/.claude/skills/tageslauf/auswahl.py --ordner <Arbeitsordner>`
-2. Eine Beispiel-`mail-<id>.json` mit den Feldern `anrede`, `beob`, `ci`, `nutzen` und `url` (Platzhalter) schreiben.
+2. Im Arbeitsordner eine Datei `<Datum> lauf.json` mit `{"datum":"JJJJ-MM-TT"}` und eine Beispiel-Datei `<Datum> mail-<id>.json` schreiben. Pflichtfelder der Mail-Datei: `gebaut` (muss `true` sein, sonst bricht `versand.py` mit «nicht gebaut» ab), `anrede` (`Hallo` ergibt «Guten Tag», sonst zum Beispiel `Frau Muster`), `beob`, `ci`, `nutzen` und `url`. Die `url` muss mit `https://` beginnen; im Testlauf genügt eine Platzhalter-Adresse wie `https://example.com/vorschau/test/`, weil noch nichts hochgeladen wurde. Dateinamen mit Leerzeichen immer in Anführungszeichen setzen.
 3. Trockenlauf: `python3 ~/.claude/skills/tageslauf/versand.py "<Arbeitsordner>/<Datum> lauf.json" <id>`
 Lies die Mail mit der Person durch. Prüfe sie gegen das Stilprofil und gegen die Regeln (keine Heilversprechen, kein Preis, Abmeldesatz da, Region stimmt). Korrigiere im Gespräch.
 

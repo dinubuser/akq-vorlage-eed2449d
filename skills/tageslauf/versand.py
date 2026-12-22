@@ -48,7 +48,8 @@ BETREFF = "Ein Entwurf für Ihre Webseite, {{kurzname}}"
 def lade_config(pfad):
     pfad = pfad or os.path.join(HIER, "config.json")
     if not os.path.exists(pfad):
-        pfad = os.path.join(HIER, "config.example.json")
+        sys.exit("Keine config.json gefunden (%s). Kopiere config.example.json nach config.json "
+                 "und fülle sie aus, oder starte mit --config <Pfad>. Am einfachsten: «Einrichtung starten»." % pfad)
     return json.load(open(pfad, encoding="utf-8"))
 
 
